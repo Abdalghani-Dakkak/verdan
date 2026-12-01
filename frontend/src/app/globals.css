@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ─────────────────────────
+   Palette: Verdan black #000000, gold #c6a15b as the accent.
+   `ink-*` is a role scale: 950/900 = backgrounds … 100 = main text.       */
+@theme {
+  /* Brand black = #000000. Raised surfaces step up in neutral greys; text is smoke-white, never pure white. */
+  --color-ink-950: #000000;
+  --color-ink-900: #000000;
+  --color-ink-850: #0e0e0e;
+  --color-ink-800: #161616;
+  --color-ink-700: #1f1f1f;
+  --color-ink-600: #2b2b2b;
+  --color-ink-500: #55524d;
+  --color-ink-400: #8a857c;
+  --color-ink-300: #b5afa3;
+  --color-ink-200: #d8d2c6;
+  --color-ink-100: #ece6da;
+
+  /* Champagne gold — flat, never a gradient */
+  --color-gold-50: #f9f3e5;
+  --color-gold-100: #eedfbd;
+  --color-gold-200: #d8bb80;
+  --color-gold-300: #c6a15b; /* the brand gold — the one accent */
+  --color-gold-400: #ad8a47;
+  --color-gold-500: #94753b;
+  --color-gold-600: #755c2e;
+  --color-gold-700: #523f20;
+  --color-gold-800: #322714;
+
+  --color-danger: #d9604f;
+  --color-success: #5f9e6e;
+
+  --font-display: var(--font-amiri), var(--font-plex-arabic), serif;
+  --font-sans: var(--font-plex-arabic), system-ui, sans-serif;
+  /* Numerals and prices share the Amiri voice. */
+  --font-latin: var(--font-amiri), Georgia, serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-fade-up: fade-up 0.9s var(--ease-luxe) both;
+  --animate-fade-in: fade-in 1.2s var(--ease-luxe) both;
+  --animate-ken-burns: ken-burns 18s ease-out both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(50%); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 50%; }
+    100% { background-position: -200% 50%; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes ken-burns {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+}
+
+/* A slightly raised band, to separate sections on the black page. */
+.surface-dark {
+  background-color: var(--color-ink-850);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-ink-900);
+    color: var(--color-ink-100);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-ink-950);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-gold-400);
+    outline-offset: 3px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-500) transparent;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+/* Gold accent text (flat). */
+@utility text-gold {
+  color: var(--color-gold-300);
+}
+
+/* Gold accent fill (flat) — badges, counters. */
+@utility bg-gold {
+  background-color: var(--color-gold-400);
+}
+
+/* Neutral hairline borders. */
+@utility hairline {
+  border-color: color-mix(in oklab, var(--color-ink-100) 12%, transparent);
+}
+
+/* Store name: Bodoni 72 Italic where installed (Apple devices), Bodoni Moda Italic everywhere else. */
+.wordmark {
+  font-family: "Bodoni 72", var(--font-bodoni), "Bodoni MT", Didot, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+/* Semicircular top — used only for the logo mark and small accents. */
+@utility arch {
+  border-radius: 9999px 9999px 0 0;
+}
+
+/* Small secondary label (category names, footer column titles). Arabic is never letter-spaced. */
+@utility eyebrow {
+  font-size: 0.875rem;
+  color: var(--color-ink-400);
+}
+
+/* Prices read better with lining figures. */
+.font-latin {
+  font-variant-numeric: lining-nums;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Loading shimmer for skeletons */
+@utility shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in oklab, var(--color-ink-100) 6%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.2s linear infinite;
+}
+
+/* Hero load: the photo surfaces from black, then the headline settles. */
+@keyframes surface {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+.hero-photo {
+  animation: surface 2.4s var(--ease-luxe) both;
+}
+.hero-line {
+  animation: fade-up 1.2s var(--ease-luxe) both;
+  animation-delay: var(--d, 0.6s);
+}
+
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(220%); }
+}
+.scroll-cue {
+  animation: cue 2.2s var(--ease-luxe) infinite;
+}
+
+/* Sections no longer animate in on scroll: the hero load is the page’s one motion moment. */
+.reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

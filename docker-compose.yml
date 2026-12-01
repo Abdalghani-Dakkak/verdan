@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: noir-and-or-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: noir
+      POSTGRES_PASSWORD: noir_dev_password
+      POSTGRES_DB: noir_and_or
+    ports:
+      - "5433:5432"
+    volumes:
+      - noir_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U noir -d noir_and_or"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  noir_pgdata:
