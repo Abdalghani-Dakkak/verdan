@@ -5,5 +5,9 @@ dist/
 .env.local
 backend/uploads/*
 !backend/uploads/.gitkeep
+# Demo product photos used by the seed; dashboard uploads stay untracked
+!backend/uploads/images/
+backend/uploads/images/*
+!backend/uploads/images/stock-*
 *.log
 .DS_Store
